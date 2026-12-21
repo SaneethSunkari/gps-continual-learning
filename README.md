@@ -1,6 +1,21 @@
 # Continual Learning for GPS Trajectory Prediction
 
-[Technical Report](Final%20Report.docx) · [Results](#experimental-results) · [Methodology](#experimental-design) · [Dataset](#dataset) · [Installation](#run-the-project) · [GPU and CPU Configuration](#3-configure-the-hardware) · [Reproducibility](#reproducibility)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
+![Users](https://img.shields.io/badge/Users-33-blue)
+![Tasks](https://img.shields.io/badge/Sequential%20Tasks-5-green)
+![Continual Learning](https://img.shields.io/badge/Continual%20Learning-6%20Configurations-purple)
+
+[Technical Report](Final%20Report.docx) ·
+[Experimental Results](#experimental-results) ·
+[Methodology](#experimental-design) ·
+[Dataset](#dataset) ·
+[Installation](#installation-and-execution) ·
+[GPU and CPU Configuration](#3-configure-the-hardware) ·
+[Reproducibility](#reproducibility)
+
+---
 
 ## Overview
 
@@ -8,33 +23,34 @@ This project investigates continual learning for GPS trajectory prediction using
 
 The primary objective is to evaluate how continual learning techniques mitigate catastrophic forgetting when trajectory prediction models learn new mobility patterns across sequential tasks.
 
-The experimental framework evaluates five continual learning approaches against a common sequential learning baseline across 33 independent users, each with five sequential learning tasks.
+The experimental framework evaluates five continual learning approaches, comprising six algorithm configurations, against a common sequential learning baseline across 33 independent users, each with five chronological learning tasks.
 
 Among the evaluated configurations, Experience Replay (ER) achieved the lowest final mean geographical prediction error, reducing it from **5,672.69 m to 1,205.91 m**, representing a **78.74% reduction** compared with sequential learning.
 
-### Features
+### Project Highlights
 
 - LSTM-based GPS trajectory prediction using TensorFlow.
-- Independent user-based continual learning.
-- Five sequential learning tasks per user.
-- Five continual learning approaches, including two EWC variants.
+- Independent continual learning experiments across 33 users.
+- Five chronological learning tasks per user.
+- Six continual learning algorithm configurations.
+- Common sequential learning baseline.
 - Hyperparameter sensitivity analysis.
 - Geographical prediction error and multi-resolution grid accuracy.
 - Paired statistical comparisons with Holm correction.
 - GPU-based training with configurable CPU execution.
 - Reduced processed dataset for smaller experiments.
-- Original experimental results, figures, and statistical tables.
-- Complete technical report.
+- Archived experimental results, figures, and statistical tables.
+- Complete technical research report.
 
 ---
 
 ## Experimental Results
 
-### Performance after Task 5
+### Performance After Task 5
 
-Each user contributes equally to the final evaluation, regardless of the number of available trajectories or test windows. Within each user, task results are weighted by their respective test-window counts.
+Each user contributes equally to the final evaluation, regardless of the number of available trajectories or test windows. Within each user, task-level results are weighted by their respective test-window counts.
 
-| Method | Selected λ | Mean Error ↓ | Grid Accuracy ↑ (10 km) |
+| Method | Selected λ | Mean Error ↓ | Grid Accuracy ↑ (10,000 × 10,000 m²) |
 | :--- | ---: | ---: | ---: |
 | **Experience Replay (ER)** | — | **1,205.91 m** | **90.95%** |
 | Online EWC | 1,000 | 3,134.62 m | 77.17% |
@@ -44,16 +60,18 @@ Each user contributes equally to the final evaluation, regardless of the number 
 | Sequential Baseline | — | 5,672.69 m | 66.76% |
 | Knowledge Distillation (KD) | 0.1 | 5,794.32 m | 62.74% |
 
-The final comparison aligns baseline records by user, training stage, and test task, retaining one common sequential baseline.
+The final comparison aligns baseline records by user, training stage, and test task, retaining one common sequential learning baseline.
 
 ### Key Findings
 
 - Experience Replay achieved the lowest mean geographical prediction error.
-- ER reduced mean prediction error by 78.74% compared with sequential learning.
-- ER achieved lower prediction error than the baseline for all 33 users.
-- ER achieved 90.95% grid accuracy at a spatial resolution of 10,000 m × 10,000 m.
-- At a finer resolution of 100 m × 100 m, ER achieved 4.27% grid accuracy.
+- ER reduced mean prediction error by **78.74%** compared with sequential learning.
+- ER achieved lower prediction error than the baseline for all **33 users**.
+- ER achieved **90.95%** grid accuracy at a spatial resolution of 10,000 × 10,000 m².
+- At a finer spatial resolution of 100 × 100 m², ER achieved **4.27%** grid accuracy.
 - ER achieved a median user error of 750.03 m and a standard deviation of 1,616.41 m.
+- Both EWC variants improved mean prediction error compared with the sequential baseline.
+- Knowledge Distillation did not outperform the sequential baseline under the selected configuration.
 - Prediction performance varies considerably across individual mobility patterns.
 
 Experience Replay revisits previously observed training windows during subsequent tasks, providing direct examples of earlier mobility patterns. EWC and SI instead constrain changes to important model parameters.
@@ -63,7 +81,7 @@ The experiments compare the resulting prediction performance but do not isolate 
 > [!NOTE]
 > All reported results correspond to the original 33-user experimental dataset. Training with the reduced dataset included in this repository will not necessarily reproduce these numerical results.
 
-For complete results, refer to the [Technical Report](Final%20Report.docx) and [generated figures and tables](RESULTS/Final_Report_Plots/).
+For complete results, refer to the [Technical Report](Final%20Report.docx) and [Experimental Figures and Tables](RESULTS/Final_Report_Plots/).
 
 ---
 
@@ -80,19 +98,24 @@ For complete results, refer to the [Technical Report](Final%20Report.docx) and [
 | Sequential tasks per user | 5 |
 | Total user-task records | 165 |
 | Training/testing split | 80% / 20% by trajectory |
-| Input sequence | 20 GPS observations |
+| Input observations | 20 |
+| Input features | Latitude and longitude |
+| Input shape | (20, 2) |
 | Prediction target | Point 40 |
-| Prediction horizon | 20 observations after the input window |
-| Sliding-window stride | 1 observation |
+| Prediction horizon | 20 observation steps |
+| Sliding-window stride | 1 |
+| Data normalization | MinMaxScaler |
 | LSTM units | 128 |
 | Dropout | 0.2 |
-| Dense layer | 128 units with ReLU activation |
+| Dense layer | 128 units, ReLU |
 | Output layer | Two coordinate values |
+| Training loss | Mean Squared Error (MSE) |
 | Optimizer | Adam |
 | Learning rate | 0.001 |
 | Batch size | 128 |
 | Epochs per task | 5 |
-| Coordinate projection | UTM Zone 50N |
+| Training order | Fixed order without shuffling |
+| Evaluation projection | UTM Zone 50N |
 | Framework | TensorFlow |
 | Evaluation metrics | Geographical prediction error and grid accuracy |
 
@@ -102,50 +125,124 @@ For complete results, refer to the [Technical Report](Final%20Report.docx) and [
 flowchart TD
     A[Microsoft GeoLife GPS Dataset] --> B[User Selection]
     B --> C[Independent User Processing]
-    C --> D[Five Sequential Tasks per User]
+    C --> D[Five Chronological Tasks per User]
     D --> E[80% Training / 20% Testing by Trajectory]
-    E --> F[Coordinate Projection and Scaling]
+    E --> F[Latitude and Longitude Normalization]
     F --> G[Sliding Window Generation]
     G --> H[LSTM-Based Prediction]
     H --> I[Continual Learning Methods]
     I --> J[Sequential Training and Evaluation]
-    J --> K[User-Level Result Aggregation]
-    K --> L[Statistical Analysis and Visualization]
+    J --> K[Inverse Normalization]
+    K --> L[UTM Coordinate Projection]
+    L --> M[Geographical Error and Grid Accuracy]
+    M --> N[User-Level Result Aggregation]
+    N --> O[Statistical Analysis and Visualization]
 ```
 
-### User-Based Learning
+### User-Based Continual Learning
 
-Each selected user is treated as an independent experimental dataset.
+Each selected user is treated as an independent experimental dataset. GPS trajectories from different users are not combined during model training.
 
-GPS trajectories from different users are not combined during model training.
+From the original 182 GeoLife users, 33 users were selected based on the following eligibility criteria:
+
+- Five chronological learning tasks per user.
+- At least 4,000 training windows per task.
+- At least 1,000 testing windows per task.
 
 For each user:
 
-1. Trajectories are divided into five sequential tasks.
-2. Each task is divided into 80% training and 20% testing data by trajectory.
-3. GPS coordinates are projected into UTM coordinates.
-4. Input and target sequences are generated using sliding windows.
-5. The model is trained sequentially across five tasks.
-6. Previously learned tasks are evaluated after each training stage.
-7. Experimental results are saved independently for each user.
+1. GPS trajectories are divided into five chronological learning tasks.
+2. Each task is divided into approximately 80% training trajectories and 20% testing trajectories.
+3. GPS observations are grouped by trajectory identifier and sorted by timestamp.
+4. Latitude and longitude are normalized using MinMaxScaler.
+5. Sliding windows are generated independently within each trajectory.
+6. The LSTM model is trained sequentially across five tasks.
+7. Previously learned tasks are evaluated after each training stage.
+8. Predicted and actual coordinates are inverse-transformed to their original geographical scale.
+9. Coordinates are projected into UTM Zone 50N for geographical evaluation.
+10. Experimental results are saved independently for each user.
 
-### Trajectory Prediction
+Training batches are processed in fixed order without shuffling.
 
-A sliding window of 20 consecutive GPS observations is used to predict the coordinates of the 20th observation after the input window.
+### Data Normalization
+
+The model uses two input features:
+
+- Latitude
+- Longitude
+
+Latitude and longitude are independently normalized using MinMaxScaler.
+
+For each user, the scaler is fitted on the combined training records from all five tasks. The same scaler is used to transform the training and testing datasets.
+
+Testing records are not used to fit the scaler.
+
+Because the scaler incorporates training coordinate ranges from later tasks, the experimental framework represents an offline simulation of sequential learning rather than a strictly online continual learning environment.
+
+### Sliding-Window Trajectory Prediction
+
+The LSTM receives 20 consecutive GPS observations, with each observation containing normalized latitude and longitude.
+
+The model predicts a single future GPS coordinate at the 20th observation step after the final input observation.
+
+| Parameter | Value |
+| :--- | :--- |
+| Input observations | 20 |
+| Input features | 2 |
+| Input shape | (20, 2) |
+| Intervening observations | 19 |
+| Prediction target | Point 40 for the first window |
+| Prediction horizon | 20 observation steps |
+| Sliding-window stride | 1 |
+| Minimum trajectory length | 40 observations |
+| Output shape | (2,) |
 
 ```text
-Input observations             Prediction horizon          Target
+Input Observations             Intervening Observations       Target
 
-P1, P2, ..., P19, P20  ───────  P21, ..., P39  ───────────  P40
+P1, P2, ..., P19, P20  ───────  P21, ..., P39  ──────────────  P40
 
-P2, P3, ..., P20, P21  ───────  P22, ..., P40  ───────────  P41
+P2, P3, ..., P20, P21  ───────  P22, ..., P40  ──────────────  P41
 
-P3, P4, ..., P21, P22  ───────  P23, ..., P41  ───────────  P42
+P3, P4, ..., P21, P22  ───────  P23, ..., P41  ──────────────  P42
 ```
 
-The prediction horizon is defined in observations rather than seconds. Its elapsed duration depends on the GPS sampling interval.
+For a trajectory containing L observations, the number of valid sliding windows is:
 
-One coordinate scaler is fitted to each user's five training partitions. This includes ranges from future training tasks and limits interpretation as a strictly online continual learning experiment.
+$$
+N_{\text{windows}}=\max(0,L-39)
+$$
+
+Sliding windows are never generated across separate trajectory identifiers.
+
+The prediction horizon is measured in GPS observation steps rather than a fixed time interval because GPS sampling intervals vary.
+
+### LSTM Model Architecture
+
+```mermaid
+flowchart TD
+    A[Input Sequence: 20 × 2] --> B[LSTM: 128 Units]
+    B --> C[Dropout: 0.20]
+    C --> D[Dense: 128 Units, ReLU]
+    D --> E[Dense: 2 Output Coordinates]
+    E --> F[Predicted Normalized Coordinates]
+    F --> G[Inverse Normalization]
+    G --> H[Latitude and Longitude]
+    H --> I[UTM Zone 50N Projection]
+    I --> J[Geographical Prediction Error]
+    I --> K[Multi-Resolution Grid Accuracy]
+```
+
+The model is trained using Mean Squared Error (MSE) in normalized latitude and longitude space.
+
+UTM projection is performed during evaluation after inverse normalization. It is not used as the LSTM input representation.
+
+The geographical evaluation converts coordinates from:
+
+- WGS 84 — EPSG:4326
+- UTM Zone 50N — EPSG:32650
+
+The projected easting and northing coordinates are used to calculate geographical prediction error in meters and grid accuracy across seven spatial resolutions.
 
 ### Sequential Learning and Evaluation
 
@@ -159,6 +256,28 @@ After completing each training task, the model is evaluated on all tasks learned
 | M4 | Task 4 | Tasks 1–4 |
 | M5 | Task 5 | Tasks 1–5 |
 
+```text
+Initial Model
+     │
+     ▼
+    M0
+     │ Train Task 1
+     ▼
+    M1 ── Evaluate Task 1
+     │ Train Task 2
+     ▼
+    M2 ── Evaluate Tasks 1–2
+     │ Train Task 3
+     ▼
+    M3 ── Evaluate Tasks 1–3
+     │ Train Task 4
+     ▼
+    M4 ── Evaluate Tasks 1–4
+     │ Train Task 5
+     ▼
+    M5 ── Evaluate Tasks 1–5
+```
+
 At M5, the five test sets are pooled within each user before averaging across users.
 
 The primary analysis includes all 33 users. A separate sensitivity analysis excludes users `017` and `167` without retuning hyperparameters.
@@ -167,7 +286,7 @@ The primary analysis includes all 33 users. A separate sensitivity analysis excl
 
 ## Continual Learning Methods
 
-The experimental framework implements five continual learning approaches, including two variants of Elastic Weight Consolidation, and a sequential learning baseline.
+The experimental framework implements five continual learning approaches, including two variants of Elastic Weight Consolidation, resulting in six algorithm configurations and one sequential learning baseline.
 
 | Method | Abbreviation | Learning Mechanism |
 | :--- | :--- | :--- |
@@ -179,7 +298,21 @@ The experimental framework implements five continual learning approaches, includ
 | Knowledge Distillation | KD | Preserves previously learned knowledge through model outputs. |
 | Progressive Neural Networks | PNN | Uses progressive network expansion to retain previously learned knowledge. |
 
-Each method notebook includes its own sequential baseline. The final comparative analysis retains one matched baseline.
+Each method notebook includes its own sequential learning baseline. The final comparative analysis retains one matched common baseline.
+
+### Selected Hyperparameter Configurations
+
+| Method | Selected λ |
+| :--- | ---: |
+| Standard EWC | 1,000 |
+| Online EWC | 1,000 |
+| Synaptic Intelligence | 0.1 |
+| Knowledge Distillation | 0.1 |
+
+The configurations were selected using observed final test performance across users.
+
+> [!IMPORTANT]
+> Because hyperparameter selection was informed by test performance, the resulting statistical comparisons should be interpreted as exploratory rather than independent confirmatory evidence.
 
 ---
 
@@ -187,7 +320,7 @@ Each method notebook includes its own sequential baseline. The final comparative
 
 ### Geographical Prediction Error
 
-Prediction error is calculated as the Euclidean distance between the predicted and actual coordinates after projection to UTM Zone 50N.
+Prediction error is calculated as the Euclidean distance between predicted and actual coordinates after projection to UTM Zone 50N.
 
 $$
 d_i=\sqrt{(\hat{x}_i-x_i)^2+(\hat{y}_i-y_i)^2}
@@ -214,8 +347,8 @@ Grid accuracy measures the percentage of predictions for which the predicted and
 
 $$
 \text{Grid Accuracy}=
-\frac{\text{Number of correct grid predictions}}
-{\text{Total number of predictions}}
+\frac{\text{Number of Correct Grid Predictions}}
+{\text{Total Number of Predictions}}
 \times100
 $$
 
@@ -223,17 +356,43 @@ The evaluation uses seven spatial resolutions:
 
 | Grid Size |
 | :--- |
-| 100 m × 100 m |
-| 200 m × 200 m |
-| 500 m × 500 m |
-| 1,000 m × 1,000 m |
-| 2,000 m × 2,000 m |
-| 5,000 m × 5,000 m |
-| 10,000 m × 10,000 m |
+| 100 × 100 m² |
+| 200 × 200 m² |
+| 500 × 500 m² |
+| 1,000 × 1,000 m² |
+| 2,000 × 2,000 m² |
+| 5,000 × 5,000 m² |
+| 10,000 × 10,000 m² |
 
 Grid accuracy and geographical prediction error measure different aspects of prediction performance.
 
 Same-cell grid accuracy should not be interpreted as accuracy within a fixed geographical distance threshold.
+
+### User-Level Aggregation
+
+Within each user, final-stage results are weighted by the number of test windows in each task.
+
+$$
+E_u=
+\frac{\sum_{t=1}^{5}N_{u,t}E_{u,t}}
+{\sum_{t=1}^{5}N_{u,t}}
+$$
+
+The final mean error is calculated by assigning equal weight to every selected user.
+
+$$
+E_{\text{overall}}=\frac{1}{33}\sum_{u=1}^{33}E_u
+$$
+
+Where:
+
+- $E_u$ is the pooled mean prediction error for a user.
+- $N_{u,t}$ is the number of test windows for a user and task.
+- $E_{u,t}$ is the corresponding task-level mean prediction error.
+
+Grid accuracy follows the same aggregation principle.
+
+This prevents users with larger datasets from disproportionately influencing the final comparison.
 
 ---
 
@@ -280,8 +439,6 @@ All 33 users are not required to conduct a smaller training experiment. Since ea
 
 `Task_Summary.csv` serves as the data index for the experimental notebooks.
 
-It identifies the users, their sequential tasks, and the corresponding training and testing datasets.
-
 The original experimental dataset contains:
 
 | Component | Count |
@@ -294,13 +451,9 @@ The original experimental dataset contains:
 
 When running experiments with the reduced dataset, `Task_Summary.csv` must reference only the selected, available users and their corresponding data files.
 
-The required number of user-task records is:
-
 $$
 \text{User-Task Records}=\text{Number of Users}\times5
 $$
-
-For example:
 
 | Available Users | Tasks per User | User-Task Records |
 | ---: | ---: | ---: |
@@ -346,25 +499,89 @@ The directory names above are illustrative. Preserve the actual folder names, fi
 
 ---
 
-## Run the Project
+## Repository Structure
+
+```text
+gps-continual-learning/
+│
+├── README.md
+├── Final Report.docx
+├── DATA.zip
+│
+├── ER/
+│   ├── ER.ipynb
+│   └── ER_RESULTS/
+│
+├── EWC/
+│   ├── EWC.ipynb
+│   └── EWC_RESULTS/
+│
+├── SI/
+│   ├── SI.ipynb
+│   └── SI_RESULTS/
+│
+├── KD/
+│   ├── KD.ipynb
+│   └── KD_RESULTS/
+│
+├── PNN/
+│   ├── PNN.ipynb
+│   └── PNN_RESULTS/
+│
+└── RESULTS/
+    ├── Report_Plots.ipynb
+    └── Final_Report_Plots/
+```
 
 ### Experimental Notebooks
 
-| Experiment | Notebook |
-| :--- | :--- |
-| Experience Replay | [ER.ipynb](ER/ER.ipynb) |
-| Standard and Online EWC | [EWC.ipynb](EWC/EWC.ipynb) |
-| Synaptic Intelligence | [SI.ipynb](SI/SI.ipynb) |
-| Knowledge Distillation | [KD.ipynb](KD/KD.ipynb) |
-| Progressive Neural Networks | [PNN.ipynb](PNN/PNN.ipynb) |
-| Statistical Analysis and Visualization | [Report_Plots.ipynb](RESULTS/Report_Plots.ipynb) |
+| Experiment | Notebook | Results |
+| :--- | :--- | :--- |
+| Experience Replay | [ER.ipynb](ER/ER.ipynb) | [ER_RESULTS](ER/ER_RESULTS/) |
+| Standard and Online EWC | [EWC.ipynb](EWC/EWC.ipynb) | [EWC_RESULTS](EWC/EWC_RESULTS/) |
+| Synaptic Intelligence | [SI.ipynb](SI/SI.ipynb) | [SI_RESULTS](SI/SI_RESULTS/) |
+| Knowledge Distillation | [KD.ipynb](KD/KD.ipynb) | [KD_RESULTS](KD/KD_RESULTS/) |
+| Progressive Neural Networks | [PNN.ipynb](PNN/PNN.ipynb) | [PNN_RESULTS](PNN/PNN_RESULTS/) |
+| Statistical Analysis and Visualization | [Report_Plots.ipynb](RESULTS/Report_Plots.ipynb) | [Final_Report_Plots](RESULTS/Final_Report_Plots/) |
+
+---
+
+## Installation and Execution
 
 ### 1. Install Dependencies
 
-Clone or download the repository and create a Python environment with the required dependencies.
+Clone the repository:
 
 ```bash
-python -m pip install jupyter tensorflow numpy pandas scikit-learn pyproj joblib
+git clone https://github.com/SaneethSunkari/gps-continual-learning.git
+
+cd gps-continual-learning
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install --upgrade pip
+
+python -m pip install jupyter tensorflow numpy pandas scikit-learn pyproj joblib scipy matplotlib
 ```
 
 | Dependency | Purpose |
@@ -376,6 +593,8 @@ python -m pip install jupyter tensorflow numpy pandas scikit-learn pyproj joblib
 | scikit-learn | Data preprocessing and evaluation |
 | pyproj | Geographical coordinate projection |
 | joblib | Object serialization |
+| SciPy | Statistical analysis |
+| Matplotlib | Experimental visualization |
 
 > [!NOTE]
 > Dependency versions are not pinned. Review the notebook imports and verify TensorFlow and hardware compatibility before running the experiments.
@@ -383,6 +602,12 @@ python -m pip install jupyter tensorflow numpy pandas scikit-learn pyproj joblib
 ### 2. Prepare the Dataset
 
 Download and extract [DATA.zip](DATA.zip).
+
+On macOS or Linux:
+
+```bash
+unzip DATA.zip
+```
 
 Locate the directory containing `Task_Summary.csv` and the associated user-level training and testing datasets.
 
@@ -445,9 +670,7 @@ Ensure that the selected GPU is available and that the installed TensorFlow envi
 
 TensorFlow GPU installation requirements depend on the operating system, hardware, and TensorFlow version.
 
-Refer to the official installation documentation:
-
-[TensorFlow Installation Guide](https://www.tensorflow.org/install)
+Refer to the official [TensorFlow Installation Guide](https://www.tensorflow.org/install).
 
 #### Option B: CPU Execution
 
@@ -490,8 +713,6 @@ Remove or comment out any GPU-specific assertions, such as:
 assert len(tf.config.list_physical_devices("GPU")) == 1
 ```
 
-If the notebook contains equivalent GPU validation checks, disable or modify them for CPU execution.
-
 Also review and remove or modify any subsequent GPU-specific configuration, including:
 
 - GPU device selection.
@@ -500,14 +721,14 @@ Also review and remove or modify any subsequent GPU-specific configuration, incl
 - GPU-only runtime checks.
 - Explicit GPU device assignments.
 
-For example, if a notebook explicitly assigns operations to a GPU:
+For example, change:
 
 ```python
 with tf.device("/GPU:0"):
     # Model training
 ```
 
-Change the device assignment to:
+To:
 
 ```python
 with tf.device("/CPU:0"):
@@ -520,14 +741,12 @@ Alternatively, remove the explicit device assignment and allow TensorFlow to sel
 > Restart the Jupyter kernel before switching between GPU and CPU execution. Hardware visibility must be configured before TensorFlow initializes its runtime.
 
 > [!WARNING]
-> CPU-based training may take significantly longer than GPU-based training, particularly when processing multiple users, sequential tasks, and hyperparameter configurations.
-
-For CPU-based experimentation, consider starting with one user and one hyperparameter configuration before executing larger experiments.
+> CPU-based training may take significantly longer than GPU-based training. Start with one user and one hyperparameter configuration before executing larger experiments.
 
 #### Hardware Requirements Summary
 
 | Operation | GPU | CPU |
-| :--- | :---: | :---: |
+| :--- | :--- | :--- |
 | Experience Replay training | Recommended | Requires configuration changes |
 | Standard EWC training | Recommended | Requires configuration changes |
 | Online EWC training | Recommended | Requires configuration changes |
@@ -590,15 +809,7 @@ flowchart TD
     J -->|No| K[Complete Experiment]
 ```
 
-Each method includes its own sequential baseline and saves experimental outputs to its corresponding results directory.
-
-| Method | Output Directory |
-| :--- | :--- |
-| ER | [ER/ER_RESULTS/](ER/ER_RESULTS/) |
-| EWC | [EWC/EWC_RESULTS/](EWC/EWC_RESULTS/) |
-| SI | [SI/SI_RESULTS/](SI/SI_RESULTS/) |
-| KD | [KD/KD_RESULTS/](KD/KD_RESULTS/) |
-| PNN | [PNN/PNN_RESULTS/](PNN/PNN_RESULTS/) |
+Each method includes its own sequential learning baseline and saves experimental outputs to its corresponding results directory.
 
 > [!CAUTION]
 > Back up existing experimental outputs before rerunning the notebooks. Keep newly generated reduced-dataset results separate from the original 33-user experimental results.
@@ -615,14 +826,10 @@ The original experimental figures and statistical tables can be regenerated dire
 
 ### 1. Install Analysis Dependencies
 
-```bash
-python -m pip install numpy pandas scipy matplotlib
-```
-
-If Jupyter is not already installed:
+If only statistical analysis and visualization are required:
 
 ```bash
-python -m pip install jupyter
+python -m pip install jupyter numpy pandas scipy matplotlib
 ```
 
 ### 2. Open the Analysis Notebook
@@ -631,17 +838,13 @@ Navigate to the `RESULTS/` directory:
 
 ```bash
 cd RESULTS
-```
 
-Start Jupyter:
-
-```bash
 jupyter notebook
 ```
 
 Open:
 
-[RESULTS/Report_Plots.ipynb](RESULTS/Report_Plots.ipynb)
+[Report_Plots.ipynb](RESULTS/Report_Plots.ipynb)
 
 ### 3. Configure Input Results
 
@@ -694,13 +897,15 @@ The separate **Holm 96** column includes the additional direct comparison betwee
 For geographical prediction error:
 
 $$
-\text{Improvement}=\text{Reference Error}-\text{Compared Method Error}
+\text{Improvement}=
+\text{Reference Error}-\text{Compared Method Error}
 $$
 
 For grid accuracy:
 
 $$
-\text{Improvement}=\text{Compared Method Accuracy}-\text{Reference Accuracy}
+\text{Improvement}=
+\text{Compared Method Accuracy}-\text{Reference Accuracy}
 $$
 
 Grid accuracy improvements are expressed in percentage points.
@@ -719,69 +924,9 @@ Positive improvement favors the compared method.
 
 Error bars represent unadjusted 95% t intervals unless explicitly identified as standard deviations.
 
-### Hyperparameter Selection
-
-The final comparative analysis uses the following selected nonzero hyperparameter configurations:
-
-| Method | Selected λ |
-| :--- | ---: |
-| Standard EWC | 1,000 |
-| Online EWC | 1,000 |
-| Synaptic Intelligence | 0.1 |
-| Knowledge Distillation | 0.1 |
-
-The configurations were selected using observed final test performance across users.
-
-> [!IMPORTANT]
-> Because hyperparameter selection was informed by test performance, the statistical comparisons should be interpreted as exploratory rather than independent confirmatory evidence.
+Because hyperparameter selection was informed by test performance, statistical comparisons are exploratory.
 
 No cross-user transfer was evaluated.
-
----
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── Final Report.docx
-├── DATA.zip
-│
-├── ER/
-│   ├── ER.ipynb
-│   └── ER_RESULTS/
-│
-├── EWC/
-│   ├── EWC.ipynb
-│   └── EWC_RESULTS/
-│
-├── SI/
-│   ├── SI.ipynb
-│   └── SI_RESULTS/
-│
-├── KD/
-│   ├── KD.ipynb
-│   └── KD_RESULTS/
-│
-├── PNN/
-│   ├── PNN.ipynb
-│   └── PNN_RESULTS/
-│
-└── RESULTS/
-    ├── Report_Plots.ipynb
-    └── Final_Report_Plots/
-```
-
-| Path | Description |
-| :--- | :--- |
-| [ER/](ER/) | Experience Replay implementation and experimental results. |
-| [EWC/](EWC/) | Standard and Online EWC implementations and experimental results. |
-| [SI/](SI/) | Synaptic Intelligence implementation and experimental results. |
-| [KD/](KD/) | Knowledge Distillation implementation and experimental results. |
-| [PNN/](PNN/) | Progressive Neural Networks implementation and experimental results. |
-| [RESULTS/](RESULTS/) | Statistical analysis, result aggregation, and visualization. |
-| [DATA.zip](DATA.zip) | Reduced processed GPS trajectory dataset. |
-| [Final Report.docx](Final%20Report.docx) | Complete technical report. |
 
 ---
 
@@ -902,25 +1047,3 @@ Consult the original dataset documentation and applicable terms when obtaining o
 **Topics:** Continual Learning · Deep Learning · GPS Trajectory Prediction · LSTM · Experience Replay · Elastic Weight Consolidation · Synaptic Intelligence · Knowledge Distillation · Progressive Neural Networks · Catastrophic Forgetting · TensorFlow · Spatiotemporal Data Analysis
 
 [Back to Top](#continual-learning-for-gps-trajectory-prediction)
-
-<!--
-Maintenance notes:
-
-The original experimental results and configurations have been retained.
-Personal and academic identification details have been omitted to maintain
-a project-focused repository README.
-
-GPU and CPU configuration instructions have been included. The CPU code
-provides a standard TensorFlow configuration for disabling GPU visibility,
-but end-to-end CPU execution has not been tested across all notebooks.
-
-The exact number of users remaining in DATA.zip has not been independently
-verified. The task summary, data paths, CSV columns, and notebook validation
-checks must be verified before executing reduced-dataset experiments.
-
-The example dataset directory structure is illustrative.
-
-Repository paths and relative links have not been independently verified.
-The technical report link assumes Final Report.docx is located in the
-repository root.
--->
