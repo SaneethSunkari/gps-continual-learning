@@ -1,0 +1,1 @@
+{"version": 1, "lambda_values": [0, 0.1, 1, 10, 100, 1000], "algorithm": "KD frozen previous model", "dropout": 0.2, "seed": 42, "epochs": 5, "batch": 128, "lr": 0.001, "past": 20, "gap": 19, "stride": 1, "grids": [100, 200, 500, 1000, 2000, 5000, 10000], "scaler": "all five training tasks", "data_dir": "/home/ssunkari/Data/Beijing_33_Users_5_Tasks"}

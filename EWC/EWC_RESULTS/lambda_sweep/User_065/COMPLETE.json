@@ -1,0 +1,1 @@
+{"lambda_values": [0, 0.1, 1, 10, 100, 1000], "dropout": 0.2, "seed": 42, "epochs": 5, "batch": 128, "lr": 0.001, "gamma": 1.0, "noise": 0.1, "scaler": "all five training tasks", "data_dir": "/home/ssunkari/Data/Beijing_33_Users_5_Tasks"}
