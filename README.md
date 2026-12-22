@@ -8,7 +8,7 @@ This project compares continual learning techniques for LSTM-based GPS trajector
 
 The research focuses on catastrophic forgetting: a model's ability to learn new mobility patterns while preserving prediction performance on previously learned routes.
 
-[Results](#results) · [Methodology](#methodology) · [Dataset](#dataset) · [Repository](#repository) · [Single-user testing](#quick-start-test-with-user-153) · [Final report](Final%20Report.docx)
+[Results](#results) · [Methodology](#methodology) · [Dataset](#dataset) · [Repository](#repository) · [CPU/GPU setup](#2-configure-cpu-or-gpu-execution) · [Single-user testing](#3-test-with-a-single-user-user-153) · [Multi-user testing](#4-run-the-multi-user-experiments) · [Final report](Final%20Report.docx)
 
 ## Methodology
 
@@ -109,21 +109,92 @@ Official dataset resources: [Download](https://www.microsoft.com/en-us/download/
 | [DATA.zip](DATA.zip) | Reduced processed dataset |
 | [Final Report](Final%20Report.docx) | Complete methodology and research findings |
 
-## Quick start: test with User 153
+## Installation and execution
 
-Clone the repository and install the dependencies.
+### 1. Create a Python environment
 
 ```bash
 git clone https://github.com/SaneethSunkari/gps-continual-learning.git
 cd gps-continual-learning
 python -m venv .venv
 source .venv/bin/activate
-pip install jupyter tensorflow numpy pandas scikit-learn pyproj joblib scipy matplotlib
-unzip 'Single user/USER_153.zip' -d 'Single user'
-jupyter notebook
+python -m pip install --upgrade pip
+python -m pip install jupyter ipykernel numpy pandas scikit-learn pyproj joblib scipy matplotlib folium
 ```
 
-Choose a single-user notebook:
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1` instead of `source`. Choose one of the TensorFlow installations below, then launch Jupyter using `python -m jupyter notebook`. Select the kernel associated with the environment you created.
+
+### 2. Configure CPU or GPU execution
+
+| Hardware | Installation | Notebook configuration |
+| :--- | :--- | :--- |
+| CPU (Linux, Windows, macOS) | `tensorflow` | Hide visible GPUs before initialization |
+| NVIDIA GPU (Linux or WSL2) | `tensorflow[and-cuda]` | Select an available GPU and enable memory growth |
+
+#### CPU execution
+
+Install TensorFlow and verify that Python can import it:
+
+```bash
+python -m pip install tensorflow
+python -c "import tensorflow as tf; print(tf.__version__); print(tf.config.list_physical_devices('CPU'))"
+```
+
+In the first notebook cell, before any TensorFlow imports, use:
+
+```python
+import os
+os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+
+import tensorflow as tf
+tf.config.set_visible_devices([], 'GPU')
+print('CPU:', tf.config.list_physical_devices('CPU'))
+print('Visible GPUs:', tf.config.get_visible_devices('GPU'))
+```
+
+For the **multi-user ER, KD, SI and PNN notebooks**, replace their original `GPU_ID = "2"` and GPU initialization block with this CPU block. The original block raises an error unless exactly one GPU is visible and accesses GPU memory-growth settings. EWC and the single-user notebooks can use the CPU block before their existing TensorFlow imports. Restart the kernel after changing device settings.
+
+CPU training can take considerably longer. Start with one user, and reduce batch size only if memory is insufficient. Changes to batch size or epochs affect comparability with the original experiments.
+
+#### NVIDIA GPU execution
+
+Use a compatible NVIDIA driver on Linux or WSL2, then install TensorFlow with CUDA dependencies:
+
+```bash
+nvidia-smi
+python -m pip install 'tensorflow[and-cuda]'
+python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+```
+
+The last command should list at least one GPU. Use `nvidia-smi` to identify the GPU index available to you. In a notebook's first cell, before TensorFlow is imported, use:
+
+```python
+import os
+os.environ['CUDA_VISIBLE_DEVICES'] = '0'  # Change to your allocated GPU index
+
+import tensorflow as tf
+gpus = tf.config.list_physical_devices('GPU')
+if not gpus:
+    raise RuntimeError('No TensorFlow GPU detected')
+for gpu in gpus:
+    tf.config.experimental.set_memory_growth(gpu, True)
+print('GPU:', gpus)
+```
+
+The original multi-user ER, KD, SI and PNN notebooks specify GPU 2. Select GPU 0 on a typical single-GPU machine or the authorized GPU index on a shared server. EWC and the single-user notebooks can use this initialization block before their existing TensorFlow imports. TensorFlow renumbers the selected visible GPU to logical GPU 0.
+
+On Windows, use WSL2 for current NVIDIA GPU support. On macOS, CPU execution is the straightforward supported configuration for these instructions. For platform-specific requirements and Python compatibility, see the [official TensorFlow installation guide](https://www.tensorflow.org/install/pip).
+
+### 3. Test with a single user (User 153)
+
+Extract the dedicated archive from the repository root:
+
+```bash
+unzip 'Single user/USER_153.zip' -d 'Single user'
+python -m jupyter notebook
+```
+
+Open a notebook in its method directory:
 
 - [Experience Replay](Single%20user/ER/ER.ipynb)
 - [Standard and Online EWC](Single%20user/EWC/EWC.ipynb)
@@ -131,16 +202,55 @@ Choose a single-user notebook:
 - [Knowledge Distillation](Single%20user/KD/KD.ipynb)
 - [Progressive Neural Networks](Single%20user/PNN/PNN.ipynb)
 
-Set `DATA_DIR = Path('../USER_153')` in the configuration cell when running from the method's directory, or use the absolute path to the extracted dataset. Restart the kernel and run all cells. Each notebook evaluates previously learned tasks after each training stage to measure knowledge retention.
+For EWC, SI, KD and PNN, set `DATA_DIR = Path('../USER_153')` in the configuration cell when running from the method's directory, or use the absolute path to the extracted dataset. For ER, additionally update the ten direct `pd.read_csv('../task_...csv')` calls to read from `../USER_153/` and update its later `DATA_DIR` setting.
 
-### Run the multi-user experiments
+1. Select CPU or GPU using the configuration in Step 2.
+2. Verify that all ten train/test CSV files are present in the User 153 directory. Use `Path.cwd()` if you need to confirm the notebook's working directory.
+3. Choose the desired output directory, using a separate folder for new experiments.
+4. Restart the kernel and run all cells in order. Each method trains across five tasks and evaluates previously learned tasks after every training stage.
+5. Inspect the final M5 geographical error, grid accuracy and stage-wise results. Repeat with other methods using the same dataset and settings.
 
-1. Extract `DATA.zip` and identify the available user folders.
-2. Open the desired notebook in its top-level method directory.
-3. Set the data path and configure `Task_Summary.csv` for the available users and their five tasks. Adjust hardcoded user-count and task-count checks to match the selected subset.
-4. Review the output directory, device configuration, method hyperparameters and resume settings, then run the cells sequentially.
+### 4. Run the multi-user experiments
 
-The original notebooks were configured for GPU training. Check the TensorFlow device settings for your environment. For CPU execution, review and disable GPU-specific settings where necessary. Keep newly generated results separate from the archived original results.
+Extract the processed dataset from the repository root:
+
+```bash
+unzip DATA.zip
+python -m jupyter notebook
+```
+
+The archive contains `DATA/Task_Summary.csv` and available `DATA/User_XXX/` directories. Open the corresponding top-level notebook in [ER](ER/ER.ipynb), [EWC](EWC/EWC.ipynb), [SI](SI/SI.ipynb), [KD](KD/KD.ipynb) or [PNN](PNN/PNN.ipynb).
+
+In the notebook's configuration cell, set:
+
+```python
+from pathlib import Path
+DATA_DIR = Path('../DATA').resolve()  # When running inside a top-level method folder
+assert (DATA_DIR / 'Task_Summary.csv').is_file()
+```
+
+To train a subset, filter the loaded summary before constructing `users`. Preserve the original user IDs and task counts:
+
+```python
+summary = pd.read_csv(DATA_DIR / 'Task_Summary.csv', dtype={'user_id': str})
+summary['user_id'] = summary['user_id'].str.zfill(3)
+selected_users = ['034', '042', '153']  # Example available users
+summary = summary[summary['user_id'].isin(selected_users)].copy()
+users = sorted(summary['user_id'].unique())
+assert set(users) == set(selected_users)
+assert len(summary) == len(users) * 5
+assert not summary.duplicated(['user_id', 'task']).any()
+```
+
+For all available users, omit the selection filter. Verify that each selected user has the expected Task 1–5 train/test files. Replace hardcoded checks for 33 users and 165 task rows with checks based on the selected users. In EWC, also replace the final hardcoded 7,260-row check with `len(users) * 20 * (1 + 2 * (len(LAMBDA_VALUES) - 1))` for the baseline and two EWC variants.
+
+1. Apply the CPU or GPU configuration in Step 2. For CPU, smaller subsets are a practical starting point. On GPU, larger subsets can be trained sequentially.
+2. Set a fresh output directory and disable `RESUME` for a fresh run. Some notebooks have additional resume cells, so review those settings as well.
+3. Confirm the task list, model parameters and λ sweep. Keep the original settings for comparable runs.
+4. Restart the kernel and execute the training cells in order. Subsequent aggregation and cross-method comparison cells expect compatible result files. Run the comparison cells after the matching methods have finished.
+5. Review the stage-wise CSVs and final M5 results generated in the selected output directory.
+
+The public archive has fewer users than the original 33-user study. Run smaller experiments on CPU or GPU using the available data, and retain separate output directories for new results. Exact original numerical reproduction requires the full experimental dataset and compatible software and hardware.
 
 ## Reproducibility
 
