@@ -1,0 +1,12 @@
+Check,Stage,Passed,Max weight difference,Max optimizer difference,Max prediction difference
+Common M1,M1,True,0.0,0.0,0.0
+Frozen C1,M2,True,,,
+Frozen C1,M3,True,,,
+Frozen C2,M3,True,,,
+Frozen C1,M4,True,,,
+Frozen C2,M4,True,,,
+Frozen C3,M4,True,,,
+Frozen C1,M5,True,,,
+Frozen C2,M5,True,,,
+Frozen C3,M5,True,,,
+Frozen C4,M5,True,,,

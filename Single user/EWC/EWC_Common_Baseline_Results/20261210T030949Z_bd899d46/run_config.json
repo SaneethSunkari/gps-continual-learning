@@ -1,0 +1,58 @@
+{
+  "lambdas": [
+    100
+  ],
+  "seed": 42,
+  "epochs": 5,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "past_length": 20,
+  "future_gap": 19,
+  "stride": 1,
+  "dropout": 0.3,
+  "gamma": 1.0,
+  "fisher_samples": "all",
+  "fisher_chunk_size": 128,
+  "fisher_noise_std": 0.1,
+  "grid_sizes": [
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "data_dir": "/Users/saneethsunkari/Desktop/CL2/EWC",
+  "tensorflow": "2.16.2",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "save_models": true,
+  "save_maps": true,
+  "equivalence_atol": 1e-07,
+  "equivalence_rtol": 1e-06,
+  "window_order": "trajectory_id grouped; timestamp within trajectory; no shuffle",
+  "dropout_seed": "[SEED + 100 * task_id, batch_step]",
+  "status": "completed_controls_passed",
+  "devices": [
+    "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')"
+  ],
+  "python": "3.10.21",
+  "data_hashes": {
+    "train_1": "58e7fa10ea70c450d060d8647f6a228bc493301db295f61d214e4156a1242057",
+    "train_2": "ee7533bf1601d890885f8698d44c3a7486b2a5f9d2548449de1373b4ff105641",
+    "train_3": "d505ab45b991f0a9fc8e8f30faeb46313f0165c3ce68f0266dda26a4fc4a9049",
+    "train_4": "9cdf65c94d45d835bafd4df821270946c06df6fa5f7c42ccdc427dcecc80f300",
+    "train_5": "637e710af4cb259e644538cb68a382c83dc839c489792cd98cdcb45ed3ccf216",
+    "test_1": "d1eb1f6dd08dd466844ba28f3ac657db27c8610c24787150204a8c3544853c96",
+    "test_2": "e57502e38a671e56b62c1b4016e06de2dcf10f12871087384466de01d4f0546b",
+    "test_3": "8cd2792c9d74dcab8477c36c450114169a5baca340ead7a2901766c192929764",
+    "test_4": "93f9804af61e4f886ca20b2d91b88dcd6f37305e2355041826ab0e2323952c6c",
+    "test_5": "7dd1806982da8fa2df99be3de66d3204f2e76c7e7f774dcdedebf60084bddd86"
+  },
+  "completed_lambdas": [
+    100
+  ],
+  "all_controls_passed": true,
+  "lambda_zero_control_run": false
+}

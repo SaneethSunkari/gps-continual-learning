@@ -962,6 +962,30 @@ The original raw GeoLife dataset alone does not necessarily recreate the exact p
 
 ### Reproduction Options
 
+#### Test the Single-User Experiment (User 153)
+
+For a smaller end-to-end training and evaluation run, use the dedicated notebooks in [`Single user/`](Single%20user/). These implement the sequential baseline and continual learning methods for one user across all five tasks.
+
+1. Install the dependencies described in [Installation and Execution](#installation-and-execution).
+2. From the repository root, extract the included dataset:
+
+   ```bash
+   unzip 'Single user/USER_153.zip' -d 'Single user'
+   ```
+
+3. Open a notebook using the links below. Set `DATA_DIR` in its configuration cell to `Path('../USER_153')` when running from the notebook's own method directory. For another working directory, use the absolute path to the extracted `USER_153` folder. This directory contains `task_1_train.csv` through `task_5_train.csv` and the corresponding test files.
+4. Select the appropriate TensorFlow device, then restart the kernel and run all cells. Review the generated stage-wise errors, grid accuracies, and final results. Repeat with the other methods to compare retention on the same user.
+
+| Method | Single-user notebook |
+| :--- | :--- |
+| Experience Replay (ER) | [ER.ipynb](Single%20user/ER/ER.ipynb) |
+| Standard and Online EWC | [EWC.ipynb](Single%20user/EWC/EWC.ipynb) |
+| Synaptic Intelligence (SI) | [SI.ipynb](Single%20user/SI/SI.ipynb) |
+| Knowledge Distillation (KD) | [KD.ipynb](Single%20user/KD/KD.ipynb) |
+| Progressive Neural Networks (PNN) | [PNN.ipynb](Single%20user/PNN/PNN.ipynb) |
+
+The single-user experiment is suitable for testing the implementation and inspecting learning behavior. The reported 33-user aggregate metrics require the original multi-user experiments.
+
 #### Run a Smaller Experiment
 
 Use the available user folders in `DATA.zip`, configure `Task_Summary.csv`, adjust the notebook's validation checks, select GPU or CPU execution, and execute the selected continual learning method.

@@ -1,0 +1,34 @@
+{
+  "lambdas": [
+    10.0
+  ],
+  "seed": 42,
+  "epochs": 5,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "past_length": 20,
+  "future_gap": 19,
+  "stride": 1,
+  "dropout": 0.3,
+  "si_xi": 0.1,
+  "grid_sizes": [
+    100,
+    200,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "data_dir": "/Users/saneethsunkari/Desktop/CL2/EWC/SI",
+  "tensorflow": "2.16.2",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "save_models": true,
+  "save_maps": true,
+  "equivalence_atol": 1e-07,
+  "equivalence_rtol": 1e-06,
+  "window_order": "trajectory_id grouped; timestamp within trajectory; no shuffle",
+  "dropout_seed": "[SEED + 100 * task_id, batch_step]",
+  "status": "running"
+}

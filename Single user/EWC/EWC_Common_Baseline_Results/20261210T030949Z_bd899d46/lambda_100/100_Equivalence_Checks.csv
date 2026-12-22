@@ -1,0 +1,4 @@
+Lambda,Check,Stage,Passed,Max weight difference,Max optimizer difference,Max prediction difference
+100,M1 baseline vs Standard EWC,M1,True,0.0,0.0,0.0
+100,M1 baseline vs Online EWC,M1,True,0.0,0.0,0.0
+100,M2 Standard vs Online,M2,True,0.0,0.0,0.0

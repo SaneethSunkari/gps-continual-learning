@@ -1,0 +1,11 @@
+Model,Method,Parameters
+M1,Without PNN,83842
+M1,With PNN,83842
+M2,Without PNN,83842
+M2,With PNN,184324
+M3,Without PNN,83842
+M3,With PNN,301446
+M4,Without PNN,83842
+M4,With PNN,435208
+M5,Without PNN,83842
+M5,With PNN,585610
