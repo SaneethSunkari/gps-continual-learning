@@ -101,13 +101,50 @@ Official dataset resources: [Download](https://www.microsoft.com/en-us/download/
 
 ## Repository
 
-| Directory | Contents |
-| :--- | :--- |
-| [ER](ER/), [EWC](EWC/), [SI](SI/), [KD](KD/), [PNN](PNN/) | Multi-user training notebooks and results |
-| [Single user](Single%20user/) | Single-user experiments and sample data |
-| [RESULTS](RESULTS/) | Analysis notebook, statistical tables and figures |
-| [DATA.zip](DATA.zip) | Reduced processed dataset |
-| [Final Report](Final%20Report.docx) | Complete methodology and research findings |
+```text
+gps-continual-learning/
+├── README.md
+├── Final Report.docx
+├── DATA.zip                        # Multi-user processed dataset
+├── ER/
+│   ├── ER.ipynb
+│   └── ER_RESULTS/
+├── EWC/
+│   ├── EWC.ipynb
+│   └── EWC_RESULTS/
+├── SI/
+│   ├── SI.ipynb
+│   └── SI_RESULTS/
+├── KD/
+│   ├── KD.ipynb
+│   └── KD_RESULTS/
+├── PNN/
+│   ├── PNN.ipynb
+│   └── PNN_RESULTS/
+├── Single user/                    # Dedicated testing with User 153
+│   ├── USER_153.zip
+│   ├── ER/
+│   │   ├── ER.ipynb
+│   │   └── ER_Common_Baseline_Results/
+│   ├── EWC/
+│   │   ├── EWC.ipynb
+│   │   └── EWC_Common_Baseline_Results/
+│   ├── SI/
+│   │   ├── SI.ipynb
+│   │   └── SI_Common_Baseline_Results/
+│   ├── KD/
+│   │   ├── KD.ipynb
+│   │   └── KD_Common_Baseline_Results/
+│   └── PNN/
+│       ├── PNN.ipynb
+│       └── PNN_Common_Baseline_Results/
+└── RESULTS/
+    ├── Report_Plots.ipynb
+    ├── Final_Report_Plots/
+    └── Final_Report_Plots.zip
+```
+
+The top-level method folders contain the multi-user experiments. Use [Single user/](Single%20user/) for single-user testing, [RESULTS/](RESULTS/) for statistical analysis and figures, and [Final Report.docx](Final%20Report.docx) for the complete research methodology and findings.
 
 ## Installation and execution
 
