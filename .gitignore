@@ -1,0 +1,7 @@
+/.venv/
+/__pycache__/
+/DATA/
+/Single user/USER_153/
+/runs/
+.DS_Store
+.ipynb_checkpoints/

@@ -1,0 +1,12 @@
+jupyter
+ipykernel
+tensorflow
+numpy
+pandas
+scikit-learn
+pyproj
+joblib
+scipy
+matplotlib
+folium
+branca
