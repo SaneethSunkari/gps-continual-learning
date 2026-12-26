@@ -1,3 +1,13 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25665528.svg)](https://doi.org/10.5281/zenodo.25665528)
+
+> **Read the paper:** [Final_Report.pdf](Final_Report.pdf) — Sunkari, S. (2026). *A Comparative Study of Continual Learning for GPS Trajectory Prediction.* Master's Project, University of Massachusetts Dartmouth. Advisor: Debarun Das. DOI: [10.5281/zenodo.25665528](https://doi.org/10.5281/zenodo.25665528)
+
+**Headline result:** Experience Replay reduced mean geographical error from **5,672.69 m to 1,205.91 m (−78.74%)** versus sequential training, was best for **all 33 GeoLife users**, and reached **90.95% grid accuracy at 10 km**.
+
+## Cite this work
+
+Use the **Cite this repository** button (powered by `CITATION.cff`), or BibTeX: see `citation.bib`.
+
 # Continual Learning for GPS Trajectory Prediction
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?logo=tensorflow&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
