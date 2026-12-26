@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "A Comparative Study of Continual Learning for GPS Trajectory Prediction"
+authors:
+  - family-names: "Sunkari"
+    given-names: "Saneeth"
+    affiliation: "University of Massachusetts Dartmouth"
+repository-code: "https://github.com/SaneethSunkari/gps-continual-learning"
+url: "https://github.com/SaneethSunkari/gps-continual-learning"
+abstract: "Comparative continual learning for GPS trajectory prediction using LSTM networks and the Microsoft GeoLife dataset. 33 users are modeled independently across five sequential tasks (20 GPS observations predict a location 20 steps ahead). Experience Replay, Standard and Online Elastic Weight Consolidation, Synaptic Intelligence, Knowledge Distillation, and Progressive Neural Networks are compared against a sequential baseline. Experience Replay achieved a mean geographical error of 1,205.91 m, a 78.74% reduction versus the baseline (5,672.69 m), improving results for all 33 users."
+keywords:
+  - continual learning
+  - catastrophic forgetting
+  - GPS trajectory prediction
+  - GeoLife
+  - LSTM
+  - experience replay
+  - elastic weight consolidation
+  - human mobility
+license: MIT
+date-released: 2026-12-21
+type: software
+version: 1.0.0
